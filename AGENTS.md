@@ -23,7 +23,8 @@ set `JDK17_HOME` if it is not the default `javac`.
 - Runtime root only. No `boot`/`vbmeta`/partition writes, no Magisk direct install.
 - Do not run the payload twice in one boot. If a session parks a zombie, reboot;
   do not kill/reap it.
-- Never commit `app/assets/payload/*` or signing keys.
+- Never commit `app/assets/payload/*` or signing keys. Release signing uses the
+  `RELEASE_KEYSTORE_*` / `RELEASE_KEY_*` GitHub secrets.
 - Keep `SettingsStore` the single source of truth; the service and UI must not
   duplicate preference keys.
 - Any new shell command belongs in `PayloadManager`/`post-root.sh`, not inline

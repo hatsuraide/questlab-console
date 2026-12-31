@@ -51,6 +51,11 @@ export PAYLOAD_SRC=/path/to/payload
 `ANDROID_SDK_ROOT` (or `ANDROID_HOME`) selects the SDK. If JDK 17 is installed
 outside the default `PATH`, set `JDK17_HOME`.
 
+Release builds are signed with a stable keystore from repository secrets:
+`RELEASE_KEYSTORE_BASE64` (base64 PKCS#12), `RELEASE_KEYSTORE_PASS`,
+`RELEASE_KEY_PASS`, and `RELEASE_KEY_ALIAS`. Local builds without
+`RELEASE_KEYSTORE` fall back to a generated debug keystore.
+
 ## Install and first run
 
 ```bash

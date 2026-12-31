@@ -61,14 +61,22 @@ echo "[5/6] package"
 "$BT/zipalign" -f 4 "$OUT/base.apk" "$OUT/aligned.apk"
 
 echo "[6/6] sign"
-if [[ ! -f "$KS" ]]; then
-  mkdir -p "$(dirname "$KS")"
-  "$KEYTOOL" -genkeypair -keystore "$KS" -alias questlab \
-    -storepass questlab -keypass questlab -keyalg RSA -keysize 2048 \
-    -validity 10000 -dname "CN=QuestLab Console,O=QuestLab,C=US" >/dev/null 2>&1
+if [[ -n "${RELEASE_KEYSTORE:-}" ]]; then
+  [[ -f "$RELEASE_KEYSTORE" ]] || { echo "missing RELEASE_KEYSTORE: $RELEASE_KEYSTORE" >&2; exit 1; }
+  ALIAS="${RELEASE_KEY_ALIAS:-questlab}"
+  "$BT/apksigner" sign --ks "$RELEASE_KEYSTORE" --ks-key-alias "$ALIAS" \
+    --ks-pass env:RELEASE_KEYSTORE_PASS --key-pass env:RELEASE_KEY_PASS \
+    --out "$OUT/questlab-console.apk" "$OUT/aligned.apk"
+else
+  if [[ ! -f "$KS" ]]; then
+    mkdir -p "$(dirname "$KS")"
+    "$KEYTOOL" -genkeypair -keystore "$KS" -alias questlab \
+      -storepass questlab -keypass questlab -keyalg RSA -keysize 2048 \
+      -validity 10000 -dname "CN=QuestLab Console,O=QuestLab,C=US" >/dev/null 2>&1
+  fi
+  "$BT/apksigner" sign --ks "$KS" --ks-pass pass:questlab --key-pass pass:questlab \
+    --out "$OUT/questlab-console.apk" "$OUT/aligned.apk"
 fi
-"$BT/apksigner" sign --ks "$KS" --ks-pass pass:questlab --key-pass pass:questlab \
-  --out "$OUT/questlab-console.apk" "$OUT/aligned.apk"
 "$BT/apksigner" verify --print-certs "$OUT/questlab-console.apk" | head -3
 
 cp "$OUT/questlab-console.apk" "$ROOT/dist/questlab-console.apk"

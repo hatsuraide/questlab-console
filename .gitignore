@@ -11,7 +11,7 @@ app/assets/payload/*
 !app/assets/payload/README.md
 
 # signing material
-keystore/*.keystore
+keystore/
 
 # local tooling
 tools/
