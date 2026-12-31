@@ -1,0 +1,81 @@
+name: Release APK
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;27.2.12479018"
+
+      - name: Build third-party payload
+        run: |
+          set -euo pipefail
+          LANTERN_COMMIT=6fed5a8b2b028055d08258e118ac9d92bbb95dcc
+          BASE="https://raw.githubusercontent.com/mlsplays/ROOTBEER-Lantern/${LANTERN_COMMIT}"
+          mkdir -p /tmp/lantern/scripts /tmp/lantern/magisk /tmp/lantern/bin \
+                   /tmp/lantern/Rootbeer/app/src/main/assets/payload
+          curl -fsSL --retry 3 -o /tmp/lantern/timer_clean.c "$BASE/timer_clean.c"
+          curl -fsSL --retry 3 -o /tmp/lantern/scripts/session.sh "$BASE/scripts/session.sh"
+          curl -fsSL --retry 3 -o /tmp/lantern/magisk/singularity_magisk.sh \
+            "$BASE/magisk/singularity_magisk.sh"
+          curl -fsSL --retry 3 -o /tmp/lantern/Rootbeer/app/src/main/assets/payload/singularity-Magisk.apk \
+            "$BASE/Rootbeer/app/src/main/assets/payload/singularity-Magisk.apk"
+          for f in submount asuid fixdir rb_daemon rb_su; do
+            curl -fsSL --retry 3 -o "/tmp/lantern/bin/$f" "$BASE/bin/$f"
+          done
+
+          sed 's/#define TARGET_BUILD "4183210015200610"/#define TARGET_BUILD "4183210021300610"/' \
+            /tmp/lantern/timer_clean.c > /tmp/timer_clean_panther.c
+
+          NDK="$ANDROID_SDK_ROOT/ndk/27.2.12479018"
+          CC="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android34-clang"
+          mkdir -p /tmp/payload
+          "$CC" -static -O2 -Wall -pthread -DTARGET_PANTHER \
+            -o /tmp/payload/timer /tmp/timer_clean_panther.c
+
+          cp /tmp/lantern/scripts/session.sh /tmp/payload/session.sh
+          cp /tmp/lantern/magisk/singularity_magisk.sh /tmp/payload/singularity_magisk.sh
+          cp /tmp/lantern/Rootbeer/app/src/main/assets/payload/singularity-Magisk.apk \
+            /tmp/payload/singularity-Magisk.apk
+          for f in submount asuid fixdir rb_daemon rb_su; do
+            cp "/tmp/lantern/bin/$f" "/tmp/payload/$f"
+          done
+
+      - name: Stage payload into app assets
+        run: |
+          chmod +x build.sh scripts/*.sh payload/*.sh
+          PAYLOAD_SRC=/tmp/payload ./scripts/fetch-payload.sh
+
+      - name: Build APK
+        run: ANDROID_SDK_ROOT="$ANDROID_SDK_ROOT" ./build.sh
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: questlab-console-apk
+          path: dist/questlab-console.apk
+
+      - name: Attach APK to release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/questlab-console.apk
