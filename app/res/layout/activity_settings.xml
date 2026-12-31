@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="8dp">
+
+        <Button
+            android:id="@+id/btn_back"
+            style="@style/SecondaryButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:text="‹"
+            android:textSize="22sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:text="@string/settings_title"
+            android:textColor="@color/text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="32dp">
+
+            <TextView style="@style/SectionHeader" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/section_boot" />
+
+            <Switch
+                android:id="@+id/sw_auto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/switch_auto_root"
+                android:textColor="@color/text"
+                android:textSize="15sp" />
+
+            <TextView style="@style/RowLabel" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/label_delay" />
+
+            <EditText
+                android:id="@+id/edit_delay"
+                style="@style/Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_input"
+                android:hint="8"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:padding="12dp"
+                android:singleLine="true" />
+
+            <TextView style="@style/RowLabel" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/label_retries" />
+
+            <EditText
+                android:id="@+id/edit_retries"
+                style="@style/Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_input"
+                android:hint="60"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:padding="12dp"
+                android:singleLine="true" />
+
+            <TextView style="@style/SectionHeader" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/section_system" />
+
+            <Switch
+                android:id="@+id/sw_ota"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/switch_block_ota"
+                android:textColor="@color/text"
+                android:textSize="15sp" />
+
+            <Switch
+                android:id="@+id/sw_horizon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/switch_disable_horizon"
+                android:textColor="@color/text"
+                android:textSize="15sp" />
+
+            <Switch
+                android:id="@+id/sw_awake"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/switch_keep_awake"
+                android:textColor="@color/text"
+                android:textSize="15sp" />
+
+            <TextView style="@style/SectionHeader" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/section_panel" />
+
+            <TextView style="@style/RowLabel" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/label_panel_url" />
+
+            <EditText
+                android:id="@+id/edit_panel_url"
+                style="@style/Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_input"
+                android:hint="http://192.168.1.100:4096"
+                android:importantForAutofill="no"
+                android:inputType="textUri"
+                android:padding="12dp"
+                android:singleLine="true" />
+
+            <TextView style="@style/RowLabel" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/label_pair_code" />
+
+            <EditText
+                android:id="@+id/edit_pair_code"
+                style="@style/Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_input"
+                android:hint="optional"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:padding="12dp"
+                android:singleLine="true" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_open_panel"
+                    style="@style/SecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_open_panel" />
+
+                <Button
+                    android:id="@+id/btn_pair_open"
+                    style="@style/PrimaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_pair_open" />
+            </LinearLayout>
+
+            <TextView style="@style/SectionHeader" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/section_adb" />
+
+            <TextView
+                android:id="@+id/txt_key_status"
+                style="@style/Muted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/key_none" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_generate_key"
+                    style="@style/SecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_generate_key" />
+
+                <Button
+                    android:id="@+id/btn_copy_key"
+                    style="@style/SecondaryButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_copy_key" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_authorize_key"
+                style="@style/SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_authorize_key" />
+
+            <TextView
+                style="@style/Muted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/key_authorize_hint" />
+
+            <TextView style="@style/RowLabel" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/label_adb_port" />
+
+            <EditText
+                android:id="@+id/edit_adb_port"
+                style="@style/Input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_input"
+                android:hint="5555"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:padding="12dp"
+                android:singleLine="true" />
+
+            <TextView style="@style/SectionHeader" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/section_payload" />
+
+            <TextView
+                android:id="@+id/txt_payload_status"
+                style="@style/Muted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/btn_provision"
+                style="@style/SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_provision" />
+
+            <TextView style="@style/SectionHeader" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/section_diagnostics" />
+
+            <Button
+                android:id="@+id/btn_export_log"
+                style="@style/SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_export_log" />
+
+            <Button
+                android:id="@+id/btn_copy_diag"
+                style="@style/SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_copy_diag" />
+
+            <Button
+                android:id="@+id/btn_reset"
+                style="@style/SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_reset" />
+
+            <TextView
+                style="@style/Muted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/about" />
+
+            <TextView
+                style="@style/Muted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/save" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

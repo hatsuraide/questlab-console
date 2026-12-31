@@ -1,0 +1,18 @@
+# build outputs
+build/
+dist/
+*.apk
+*.idsig
+*.dex
+*.class
+
+# third-party payload, fetched by scripts/fetch-payload.sh
+app/assets/payload/*
+!app/assets/payload/README.md
+
+# signing material
+keystore/*.keystore
+
+# local tooling
+tools/
+*.log
